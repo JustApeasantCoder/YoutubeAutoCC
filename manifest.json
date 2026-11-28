@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YouTube Auto CC",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Automatically turns on YouTube captions, including auto-generated ones.",
   "minimum_chrome_version": "111",
   "icons": {
@@ -9,7 +9,33 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "YouTube Auto CC",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
+        "https://www.youtube-nocookie.com/*"
+      ],
+      "exclude_matches": [
+        "https://www.youtube.com/live_chat*",
+        "https://www.youtube.com/live_chat_replay*"
+      ],
+      "js": ["settings.js", "bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
     {
       "matches": [
         "https://www.youtube.com/*",
