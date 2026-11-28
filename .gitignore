@@ -1,0 +1,9 @@
+# Packed extension files (the .pem is a private signing key)
+*.crx
+*.pem
+*.zip
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
